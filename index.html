@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Prompt Builder — 25 AI Prompting Techniques</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app">
+
+    <!-- ── Sidebar ─────────────────────────────────────────────── -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <div class="logo">
+          <button class="icon-btn sidebar-toggle-btn" id="sidebar-toggle-btn"
+                  title="Toggle sidebar (Ctrl+B)" aria-label="Toggle sidebar">
+            <span class="material-icons">menu</span>
+          </button>
+          <span class="material-icons logo-icon">psychology</span>
+          <span class="logo-text">Prompt Builder</span>
+        </div>
+        <div class="search-wrapper">
+          <span class="material-icons search-icon">search</span>
+          <input
+            type="text"
+            id="search"
+            class="search-input"
+            placeholder="Search… /"
+            autocomplete="off"
+            aria-label="Search techniques"
+          >
+          <button class="search-clear" id="search-clear" title="Clear search" hidden>
+            <span class="material-icons">close</span>
+          </button>
+        </div>
+      </div>
+
+      <nav class="technique-list" id="technique-list" aria-label="Prompting techniques"></nav>
+
+      <div class="sidebar-footer">
+        <span class="technique-count" id="technique-count">25 techniques</span>
+        <button class="icon-btn" id="theme-toggle-btn" title="Toggle dark / light theme (T)">
+          <span class="material-icons" id="theme-icon">dark_mode</span>
+        </button>
+        <button class="icon-btn" id="shortcuts-btn" title="Keyboard shortcuts (?)">
+          <span class="material-icons">keyboard</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- ── Main Content ────────────────────────────────────────── -->
+    <main class="main" id="main">
+
+      <!-- Empty state -->
+      <div class="empty-state" id="empty-state">
+        <span class="material-icons empty-icon">auto_awesome</span>
+        <h2>Select a technique</h2>
+        <p>Choose any of the 25 prompting techniques from the sidebar.</p>
+        <p class="empty-hint">
+          Press <kbd>/</kbd> to search &nbsp;·&nbsp;
+          <kbd>↑</kbd><kbd>↓</kbd> to navigate &nbsp;·&nbsp;
+          <kbd>↵</kbd> to select
+        </p>
+      </div>
+
+      <!-- Detail view (hidden until a technique is selected) -->
+      <div class="detail-view" id="detail-view" hidden>
+
+        <!-- Header -->
+        <div class="detail-header">
+          <div class="detail-title-row">
+            <div class="detail-icon-wrap" id="detail-icon-wrap">
+              <span class="material-icons" id="detail-icon"></span>
+            </div>
+            <div class="detail-title-text">
+              <h1 class="detail-title" id="detail-title"></h1>
+              <p class="detail-tagline" id="detail-tagline"></p>
+            </div>
+            <span class="category-badge" id="detail-category"></span>
+          </div>
+
+          <!-- Tabs -->
+          <div class="tabs" role="tablist" aria-label="Technique sections">
+            <button class="tab active" id="tab-about" data-tab="about" role="tab" aria-selected="true">
+              <span class="material-icons">info</span>
+              <span>About</span>
+              <kbd class="tab-key">1</kbd>
+            </button>
+            <button class="tab" id="tab-build" data-tab="build" role="tab" aria-selected="false">
+              <span class="material-icons">construction</span>
+              <span>Build</span>
+              <kbd class="tab-key">2</kbd>
+            </button>
+            <button class="tab" id="tab-example" data-tab="example" role="tab" aria-selected="false">
+              <span class="material-icons">lightbulb</span>
+              <span>Example</span>
+              <kbd class="tab-key">3</kbd>
+            </button>
+          </div>
+        </div>
+
+        <!-- Tab panels -->
+        <div class="tab-content">
+
+          <!-- ① About -->
+          <div class="tab-panel" id="panel-about" role="tabpanel" aria-labelledby="tab-about">
+            <div class="about-grid">
+              <section class="about-card">
+                <h3 class="section-label">
+                  <span class="material-icons">description</span> Description
+                </h3>
+                <p id="about-description" class="about-text"></p>
+              </section>
+
+              <section class="about-card">
+                <h3 class="section-label">
+                  <span class="material-icons">trending_up</span> How it helps
+                </h3>
+                <p id="about-how-it-helps" class="about-text"></p>
+              </section>
+
+              <section class="about-card about-card--full">
+                <h3 class="section-label">
+                  <span class="material-icons">check_circle</span> Use when…
+                </h3>
+                <ul class="scenario-list" id="about-scenarios"></ul>
+              </section>
+
+              <section class="about-card about-card--full tips-card">
+                <h3 class="section-label">
+                  <span class="material-icons">tips_and_updates</span> Tips
+                </h3>
+                <div class="tips-list" id="about-tips"></div>
+              </section>
+            </div>
+          </div>
+
+          <!-- ② Build -->
+          <div class="tab-panel hidden" id="panel-build" role="tabpanel" aria-labelledby="tab-build">
+            <form class="prompt-form" id="prompt-form" novalidate>
+              <div id="form-fields"></div>
+              <div class="form-actions">
+                <button type="submit" class="btn-primary" id="generate-btn">
+                  <span class="material-icons">auto_awesome</span>
+                  Generate
+                  <kbd>Ctrl+↵</kbd>
+                </button>
+                <button type="button" class="btn-ghost" id="reset-btn">
+                  <span class="material-icons">restart_alt</span>
+                  Reset
+                </button>
+              </div>
+            </form>
+
+            <div class="output-section" id="output-section" hidden>
+              <div class="output-header">
+                <span class="output-label">
+                  <span class="material-icons">code</span>
+                  Generated Prompt
+                </span>
+                <div class="output-actions">
+                  <button class="icon-btn" id="copy-btn" title="Copy (Ctrl+Shift+C)">
+                    <span class="material-icons">content_copy</span>
+                  </button>
+                  <button class="icon-btn" id="clear-output-btn" title="Clear (Esc)">
+                    <span class="material-icons">close</span>
+                  </button>
+                </div>
+              </div>
+              <pre class="output-box" id="output-box"></pre>
+            </div>
+          </div>
+
+          <!-- ③ Example -->
+          <div class="tab-panel hidden" id="panel-example" role="tabpanel" aria-labelledby="tab-example">
+            <div class="example-inputs-section">
+              <h3 class="section-label">
+                <span class="material-icons">input</span> Example Inputs
+              </h3>
+              <div id="example-inputs" class="example-inputs-grid"></div>
+            </div>
+
+            <div class="output-section">
+              <div class="output-header">
+                <span class="output-label">
+                  <span class="material-icons">code</span>
+                  Generated Prompt
+                </span>
+                <button class="icon-btn" id="copy-example-btn" title="Copy example prompt">
+                  <span class="material-icons">content_copy</span>
+                </button>
+              </div>
+              <pre class="output-box" id="example-output-box"></pre>
+            </div>
+          </div>
+
+        </div><!-- /tab-content -->
+      </div><!-- /detail-view -->
+    </main>
+  </div>
+
+  <!-- ── Keyboard Shortcuts Modal ───────────────────────────────── -->
+  <div class="modal-overlay" id="modal-overlay" hidden aria-modal="true" role="dialog" aria-labelledby="modal-title">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 id="modal-title">
+          <span class="material-icons">keyboard</span>
+          Keyboard Shortcuts
+        </h2>
+        <button class="icon-btn" id="modal-close" aria-label="Close modal">
+          <span class="material-icons">close</span>
+        </button>
+      </div>
+      <div class="shortcuts-list">
+        <div class="shortcut-row">
+          <div class="shortcut-keys"><kbd>/</kbd></div>
+          <span>Focus search input</span>
+        </div>
+        <div class="shortcut-row">
+          <div class="shortcut-keys"><kbd>↑</kbd><kbd>↓</kbd></div>
+          <span>Navigate technique list</span>
+        </div>
+        <div class="shortcut-row">
+          <div class="shortcut-keys"><kbd>↵</kbd></div>
+          <span>Select highlighted technique</span>
+        </div>
+        <div class="shortcut-row">
+          <div class="shortcut-keys"><kbd>1</kbd><kbd>2</kbd><kbd>3</kbd></div>
+          <span>Switch to About / Build / Example tab</span>
+        </div>
+        <div class="shortcut-row">
+          <div class="shortcut-keys"><kbd>Ctrl</kbd>+<kbd>↵</kbd></div>
+          <span>Generate prompt (from Build tab)</span>
+        </div>
+        <div class="shortcut-row">
+          <div class="shortcut-keys"><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>C</kbd></div>
+          <span>Copy generated prompt to clipboard</span>
+        </div>
+        <div class="shortcut-row">
+          <div class="shortcut-keys"><kbd>Ctrl</kbd>+<kbd>B</kbd></div>
+          <span>Toggle sidebar</span>
+        </div>
+        <div class="shortcut-row">
+          <div class="shortcut-keys"><kbd>Esc</kbd></div>
+          <span>Clear output / close modal</span>
+        </div>
+        <div class="shortcut-row">
+          <div class="shortcut-keys"><kbd>?</kbd></div>
+          <span>Open this shortcuts dialog</span>
+        </div>
+        <div class="shortcut-row">
+          <div class="shortcut-keys"><kbd>F</kbd></div>
+          <span>Toggle fullscreen</span>
+        </div>
+        <div class="shortcut-row">
+          <div class="shortcut-keys"><kbd>T</kbd></div>
+          <span>Toggle dark / light theme</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Toast ──────────────────────────────────────────────────── -->
+  <div class="toast" id="toast" role="alert" aria-live="polite"></div>
+
+  <script src="prompts-data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
